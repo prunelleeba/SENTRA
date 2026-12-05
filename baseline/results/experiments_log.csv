@@ -1,0 +1,5 @@
+﻿date,nom,description,ensemble,exactitude_globale,exactitude_billets,rejet_correct,faux_rejet,temps_moyen_ms,seuil,decision
+2026-12-04T19:50:49+01:00,baseline_orb,"Baseline ORB, ratio de Lowe et homographie RANSAC",validation,0.6428571428571429,0.6428571428571429,,0.0,3087.5003124992872,,
+2026-12-04T19:52:28+01:00,baseline_orb,"Baseline ORB, ratio de Lowe et homographie RANSAC",test,0.7241379310344828,0.7241379310344828,,0.0,3264.476889656086,,
+2026-12-05T14:05:33+01:00,baseline_orb,"Baseline ORB, ratio de Lowe et homographie RANSAC",validation,0.6463414634146342,0.5,0.9615384615384616,0.42857142857142855,1626.0418109756379,100,
+2026-12-05T14:06:56+01:00,baseline_orb,"Baseline ORB, ratio de Lowe et homographie RANSAC",test,0.5238095238095238,0.41379310344827586,0.7692307692307693,0.5172413793103449,1877.693011904761,100,

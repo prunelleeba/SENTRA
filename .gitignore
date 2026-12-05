@@ -1,0 +1,11 @@
+# Dataset local : images, manifestes et fichiers de maintien ne sont pas poussés.
+/dataset/
+
+# Environnements et caches Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
