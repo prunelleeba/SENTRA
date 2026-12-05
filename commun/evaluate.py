@@ -121,7 +121,7 @@ def _append_experiment_log(rows: list[dict[str, Any]], metrics: dict[str, Any], 
             writer.writeheader()
         writer.writerow({
             "date": datetime.now().astimezone().isoformat(timespec="seconds"),
-            "nom": cfg["experiment_name"],
+            "nom": f"{cfg['experiment_name']}_{cfg.get('run_id', 'sans_id')}",
             "description": "Baseline ORB, ratio de Lowe et homographie RANSAC",
             "ensemble": ensemble,
             "exactitude_globale": metrics["global_accuracy"],

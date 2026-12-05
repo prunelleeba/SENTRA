@@ -45,7 +45,7 @@ Le prétraitement réellement exécuté par le système (niveaux de gris et redi
 
 Omar exécutera la baseline sur le dataset mis à jour et partagera les résultats pour que le groupe les examine avant les modifications individuelles. Les résultats actuellement présents dans le dépôt datent du premier passage, avant l’ajout des photos sans billet ; ils ne mesurent donc pas encore le rejet sur le jeu mis à jour.
 
-Après le feu vert, Omar communiquera les instructions d’installation et d’exécution correspondant aux dossiers individuels préparés. Chaque membre conservera ses sorties dans son propre dossier `results/` et décrira ses conclusions dans son journal. Les métriques et figures doivent venir des modules de `commun/` afin que les comparaisons utilisent les mêmes règles.
+Après le feu vert, Omar communiquera les instructions d’installation et d’exécution correspondant aux dossiers individuels préparés. Chaque lancement crée un dossier de résultats horodaté distinct et ajoute ses métriques au journal `experiments_log.csv` : gardez ces dossiers pour pouvoir comparer les essais. Chaque membre conservera ses sorties dans son propre dossier `results/` et décrira ses conclusions dans son journal. Les métriques et figures doivent venir des modules de `commun/` afin que les comparaisons utilisent les mêmes règles.
 
 ## 7. README et rapport
 

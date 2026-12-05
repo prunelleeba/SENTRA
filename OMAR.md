@@ -130,3 +130,11 @@ La phase 2 de création des dossiers membres et de comparaison des systèmes n�
 - Le notebook est un carnet d’expériences ; le prétraitement exécuté reste défini dans `baseline/pipeline.py`.
 - `note.md` demande maintenant à chaque membre de créer sa branche Git `travail/prenom` avant les modifications.
 - Les données seront transmises par Omar en archive ZIP sur WhatsApp. Chaque membre doit la décompresser localement et placer les images dans la structure existante sans renommer, modifier ou repartager les fichiers ; `/dataset/` reste ignoré par Git.
+
+## Conservation des résultats par exécution — 5 décembre 2026
+
+- Une question du groupe a identifié le risque d’écrasement des métriques après chaque lancement.
+- `baseline/run.py` crée maintenant un dossier horodaté distinct pour chaque exécution, par exemple `baseline/results/baseline_orb_<identifiant>/`.
+- `experiments_log.csv` continue d’accumuler les mesures et le champ `nom` inclut désormais l’identifiant d’exécution pour relier les lignes validation/test au bon dossier.
+- Le notebook modèle crée lui aussi un dossier distinct par exécution. `baseline/predict.py` charge le seuil du dossier d’exécution le plus récent.
+- Ces changements de sauvegarde ont été écrits sans lancer de script ; ils n’ont pas encore été vérifiés par une exécution du projet.

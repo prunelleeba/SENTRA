@@ -63,7 +63,7 @@ Analyser une seule photo (après le premier lancement qui crée le fichier de se
 python baseline/predict.py chemin/vers/photo.jpg
 ```
 
-Les résultats sont enregistrés dans `baseline/results/baseline_orb/`. Le temps par photo inclut la lecture de l’image jusqu’à la décision, exclut le pré-calcul des références et le passage d’échauffement. Le pré-calcul des descripteurs de référence est effectué une fois au démarrage.
+Chaque exécution enregistre ses résultats dans un nouveau dossier `baseline/results/baseline_orb_<identifiant>/`, sans écraser les résultats précédents. Le journal cumulatif est conservé dans `baseline/results/experiments_log.csv`. Le temps par photo inclut la lecture de l’image jusqu’à la décision, exclut le pré-calcul des références et le passage d’échauffement. Le pré-calcul des descripteurs de référence est effectué une fois au démarrage.
 
 ## État du développement
 

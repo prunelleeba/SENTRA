@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import sys
+from datetime import datetime
 from pathlib import Path
 
 import cv2
@@ -45,7 +46,9 @@ def main() -> None:
     """Lance la baseline complète et sauvegarde ses résultats dans son dossier d'expérience."""
     cfg = make_config()
     cv2.setRNGSeed(int(cfg["random_seed"]))
-    result_dir = Path(cfg["results_root"]) / cfg["experiment_name"]
+    run_id = datetime.now().astimezone().strftime("%Y%m%d_%H%M%S_%f")
+    cfg["run_id"] = run_id
+    result_dir = Path(cfg["results_root"]) / f"{cfg['experiment_name']}_{run_id}"
     result_dir.mkdir(parents=True, exist_ok=True)
     print("Pré-calcul des points et descripteurs des références...")
     reference_index = build_reference_index(cfg)
@@ -90,6 +93,9 @@ def main() -> None:
     result_lines = [
         f"# Résumé — {cfg['experiment_name']}",
         "",
+        f"- Identifiant de cette exécution : `{run_id}`",
+        f"- Dossier des résultats : `{result_dir}`",
+        "",
         "Baseline ORB avec test du ratio et homographie RANSAC.",
         "",
         f"- Références indexées : {reference_count}",
@@ -116,6 +122,7 @@ def main() -> None:
     (result_dir / "RESUME.md").write_text("\n".join(result_lines), encoding="utf-8")
     index_lines = [
         f"# Index des résultats — {cfg['experiment_name']}", "",
+        f"- Identifiant de cette exécution : `{run_id}`.",
         "- `config.json` : paramètres utilisés.",
         "- `seuil.json` : résultat de la calibration sur validation.",
         "- `metrics.json` : mesures regroupées de validation et test.",

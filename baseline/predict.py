@@ -24,10 +24,16 @@ def main() -> None:
     if not args.photo.is_file():
         parser.error(f"Photo introuvable : {args.photo}")
     cfg = make_config()
-    threshold_path = Path(RESULTS_ROOT) / EXPERIMENT_NAME / "seuil.json"
-    if threshold_path.is_file():
-        with threshold_path.open("r", encoding="utf-8") as stream:
-            cfg["rejection_threshold"] = json.load(stream).get("threshold")
+    result_dirs = sorted(
+        (path for path in Path(RESULTS_ROOT).glob(f"{EXPERIMENT_NAME}_*") if path.is_dir()),
+        reverse=True,
+    )
+    for result_dir in result_dirs:
+        threshold_path = result_dir / "seuil.json"
+        if threshold_path.is_file():
+            with threshold_path.open("r", encoding="utf-8") as stream:
+                cfg["rejection_threshold"] = json.load(stream).get("threshold")
+            break
     reference_index = build_reference_index(cfg)
     result = predict(args.photo, cfg, reference_index)
     print(f"Valeur : {result['value']}")
