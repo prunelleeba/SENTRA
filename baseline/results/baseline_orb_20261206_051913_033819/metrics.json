@@ -1,0 +1,26 @@
+{
+  "validation": {
+    "count": 82,
+    "bill_count": 56,
+    "negative_count": 26,
+    "global_accuracy": 0.7195121951219512,
+    "bill_accuracy": 0.5892857142857143,
+    "correct_rejection_rate": 1.0,
+    "false_rejection_rate": 0.3392857142857143,
+    "mean_time_ms": 1055.5219232078455,
+    "median_time_ms": 1222.1105100034038,
+    "rejection_threshold_inliers": 39
+  },
+  "test": {
+    "count": 42,
+    "bill_count": 29,
+    "negative_count": 13,
+    "global_accuracy": 0.6666666666666666,
+    "bill_accuracy": 0.5862068965517241,
+    "correct_rejection_rate": 0.8461538461538461,
+    "false_rejection_rate": 0.3793103448275862,
+    "mean_time_ms": 1212.9412112377136,
+    "median_time_ms": 1263.8615600008052,
+    "rejection_threshold_inliers": 39
+  }
+}

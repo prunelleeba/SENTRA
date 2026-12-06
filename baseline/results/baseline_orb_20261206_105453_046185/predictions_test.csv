@@ -1,0 +1,43 @@
+﻿fichier,valeur_vraie,valeur_predite,score,meilleure_reference,temps_ms,correct
+dataset/test/1000/1000_16_verso.jpg,1000,1000,1298,1000_15_verso.jpg,896.086830,True
+dataset/test/1000/1000_1_recto.jpeg,1000,billet non reconnu,8,1000_11_recto.jpeg,1054.730017,False
+dataset/test/1000/1000_28_verso.jpg,1000,500,25,500_18_verso.jpg,1205.422955,False
+dataset/test/1000/1000_2_verso.jpeg,1000,billet non reconnu,8,500_3_recto.jpeg,819.067622,False
+dataset/test/1000/1000_32_verso.jpg,1000,1000,517,1000_31_verso.jpg,1256.277275,True
+dataset/test/1000/1000_4_verso.png,1000,1000,85,1000_9_verso.png,943.892730,True
+dataset/test/1000/1000_7_recto.png,1000,1000,132,1000_6_recto.png,800.143119,True
+dataset/test/10000/10000_13_verso.jpg,10000,10000,25,10000_1_verso.jpeg,1079.525259,True
+dataset/test/10000/10000_16_recto.jpg,10000,billet non reconnu,0,1000_10_recto.png,155.771685,False
+dataset/test/10000/10000_22_verso.jpg,10000,10000,666,10000_22_recto.jpg,1403.379431,True
+dataset/test/10000/10000_3_verso.jpeg,10000,10000,82,10000_9_recto.jpg,1248.104011,True
+dataset/test/10000/10000_4_recto.png,10000,10000,76,10000_20_verso.jpg,889.248735,True
+dataset/test/2000/2000_14_recto.jpg,2000,2000,1335,2000_15_recto.jpg,1080.070259,True
+dataset/test/2000/2000_17_recto.jpg,2000,2000,72,2000_10_verso.jpeg,1057.513101,True
+dataset/test/2000/2000_22_verso.jpg,2000,billet non reconnu,16,2000_16_recto.jpg,1149.843662,False
+dataset/test/2000/2000_26_recto.jpg,2000,billet non reconnu,0,1000_10_recto.png,316.572124,False
+dataset/test/2000/2000_7_verso.jpeg,2000,billet non reconnu,10,10000_17_verso.jpg,985.501436,False
+dataset/test/500/500_15_verso.jpeg,500,1000,22,1000_3_verso.jpeg,847.495202,False
+dataset/test/500/500_17_verso.jpg,500,500,156,500_16_verso.jpg,1247.882688,True
+dataset/test/500/500_28_recto.jpg,500,billet non reconnu,13,1000_20_verso.jpg,1019.702765,False
+dataset/test/500/500_29_recto.jpg,500,500,44,500_16_recto.jpg,849.938129,True
+dataset/test/500/500_29_verso.jpg,500,billet non reconnu,12,1000_17_recto.jpg,1114.308399,False
+dataset/test/500/500_2_verso.jpeg,500,500,35,500_31_verso.jpg,1639.392435,True
+dataset/test/5000/5000_12_recto.jpg,5000,5000,38,5000_1_recto.jpeg,1219.021748,True
+dataset/test/5000/5000_13_verso.jpg,5000,billet non reconnu,0,1000_10_recto.png,141.707092,False
+dataset/test/5000/5000_28_recto.jpg,5000,5000,94,5000_28_verso.jpg,725.324091,True
+dataset/test/5000/5000_5_recto.png,5000,5000,202,5000_4_recto.png,1026.382512,True
+dataset/test/5000/5000_5_verso.png,5000,1000,37,1000_10_verso.png,936.387803,False
+dataset/test/5000/5000_8_recto.jpg,5000,5000,93,5000_7_recto.jpg,49862.401609,True
+dataset/test/aucun/IMG_20261205_133517_757.jpg,autres,billet non reconnu,0,1000_10_recto.png,1024.812246,True
+dataset/test/aucun/IMG_20261205_133521_945.jpg,autres,billet non reconnu,19,10000_17_verso.jpg,1112.653349,True
+dataset/test/aucun/IMG_20261205_133609_601.jpg,autres,billet non reconnu,6,1000_3_verso.jpeg,1054.686443,True
+dataset/test/aucun/IMG_20261205_133613_965.jpg,autres,billet non reconnu,6,2000_23_recto.jpg,905.767647,True
+dataset/test/aucun/IMG_20261205_133640_324.jpg,autres,billet non reconnu,19,1000_3_verso.jpeg,1012.305034,True
+dataset/test/aucun/IMG_20261205_133717_401.jpg,autres,1000,28,1000_3_verso.jpeg,919.894632,False
+dataset/test/aucun/IMG_20261205_133733_642.jpg,autres,billet non reconnu,11,10000_4_verso.png,1072.973774,True
+dataset/test/aucun/IMG_20261205_133757_474.jpg,autres,billet non reconnu,0,1000_10_recto.png,555.412052,True
+dataset/test/aucun/IMG_20261205_133804_939.jpg,autres,billet non reconnu,11,2000_23_recto.jpg,945.064111,True
+dataset/test/aucun/IMG_20261205_133821_048.jpg,autres,billet non reconnu,6,1000_3_verso.jpeg,1041.131464,True
+dataset/test/aucun/IMG_20261205_133843_813.jpg,autres,billet non reconnu,2,10000_17_verso.jpg,1268.424077,True
+dataset/test/aucun/IMG_20261205_133918_644.jpg,autres,1000,100,1000_3_verso.jpeg,1089.558752,False
+dataset/test/aucun/IMG_20261205_133933_430.jpg,autres,1000,34,1000_17_recto.jpg,1019.051236,False

@@ -42,9 +42,11 @@ def make_config() -> dict:
     }
 
 
-def main() -> None:
-    """Lance la baseline complète et sauvegarde ses résultats dans son dossier d'expérience."""
+def run_experiment(overrides: dict | None = None) -> dict:
+    """Run a full validation/test benchmark, optionally using one session's parameters."""
     cfg = make_config()
+    if overrides:
+        cfg.update(overrides)
     cv2.setRNGSeed(int(cfg["random_seed"]))
     run_id = datetime.now().astimezone().strftime("%Y%m%d_%H%M%S_%f")
     cfg["run_id"] = run_id
@@ -133,6 +135,12 @@ def main() -> None:
     ]
     (result_dir / "INDEX.md").write_text("\n".join(index_lines) + "\n", encoding="utf-8")
     print(f"Résultats enregistrés dans : {result_dir}")
+    return {"metrics": all_metrics, "calibration": calibration, "result_dir": str(result_dir), "config": cfg}
+
+
+def main() -> None:
+    """Command-line entry point for the shared baseline configuration."""
+    run_experiment()
 
 
 if __name__ == "__main__":

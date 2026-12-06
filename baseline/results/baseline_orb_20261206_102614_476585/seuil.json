@@ -1,0 +1,12 @@
+{
+  "status": "calibrated",
+  "threshold": 39,
+  "objective": 0.7946428571428572,
+  "bill_accuracy": 0.5892857142857143,
+  "correct_rejection_rate": 1.0,
+  "rule": "moyenne de l'exactitude sur billets et du rejet correct ; égalité départagée par le seuil supérieur",
+  "candidate_count": 54,
+  "validation_count": 82,
+  "bill_count": 56,
+  "negative_count": 26
+}

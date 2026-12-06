@@ -1,0 +1,12 @@
+{
+  "count": 42,
+  "bill_count": 29,
+  "negative_count": 13,
+  "global_accuracy": 0.6666666666666666,
+  "bill_accuracy": 0.5862068965517241,
+  "correct_rejection_rate": 0.8461538461538461,
+  "false_rejection_rate": 0.3793103448275862,
+  "mean_time_ms": 1096.8211034771575,
+  "median_time_ms": 1164.5836415045778,
+  "rejection_threshold_inliers": 39
+}

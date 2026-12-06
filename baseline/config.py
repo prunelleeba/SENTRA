@@ -21,7 +21,7 @@ MAX_IMAGE_SIDE = 1000
 
 # Appariement et géométrie.
 # Un ratio plus strict garde moins de correspondances, souvent plus fiables.
-RATIO_TEST = 0.75
+RATIO_TEST = 0.70
 # En dessous de ce nombre de correspondances, l'homographie n'est pas estimée.
 MIN_MATCHES = 4
 # Augmenter ce seuil RANSAC tolère plus d'erreur géométrique au prix de faux inliers.

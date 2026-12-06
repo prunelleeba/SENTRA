@@ -63,13 +63,23 @@ Analyser une seule photo (après le premier lancement qui crée le fichier de se
 python baseline/predict.py chemin/vers/photo.jpg
 ```
 
+Lancer l'interface web reliée au même pipeline ORB :
+
+```bash
+python sentra_frontend/app.py
+```
+
+Puis ouvrir `http://127.0.0.1:5000/`. Le backend sert le prototype HTML et ses visuels, et expose `POST /api/predict` pour analyser une image téléversée ainsi que `GET /api/health` pour vérifier l'index des références. Il réutilise le dernier seuil calibré dans `baseline/results/`. Les photos illustratives de `sentra_frontend/billets/` sont distinctes des images du dataset, qui restent dans `dataset/`.
+
 Chaque exécution enregistre ses résultats dans un nouveau dossier `baseline/results/baseline_orb_<identifiant>/`, sans écraser les résultats précédents. Le journal cumulatif est conservé dans `baseline/results/experiments_log.csv`. Le temps par photo inclut la lecture de l’image jusqu’à la décision, exclut le pré-calcul des références et le passage d’échauffement. Le pré-calcul des descripteurs de référence est effectué une fois au démarrage.
 
 ## État du développement
 
 La baseline ORB et les modules communs sont implémentés. Le seuil doit être recalibré sur validation à chaque exécution ; il ne doit jamais être ajusté à partir de test.
 
-Le premier passage mesuré (4 décembre 2026) précède l’ajout des photos sans billet : exactitude de 64,3 % sur les 56 billets de validation et 72,4 % sur les 29 billets de test. Le temps moyen observé était de 3 087,50 ms en validation et 3 264,48 ms en test, avec 194 références pré-calculées. Ces résultats ne représentent donc pas encore l’évaluation avec rejet ; relancer `baseline/run.py` pour produire les mesures à jour. Les temps dépendent de la machine.
+Le premier passage mesuré (4 décembre 2026) précède l’ajout des photos sans billet : exactitude de 64,3 % sur les 56 billets de validation et 72,4 % sur les 29 billets de test. Il n’incluait donc pas le mécanisme de rejet.
+
+Dernière exécution enregistrée (6 décembre 2026), après calibration sur validation et avec un ratio de Lowe de 0,70 : exactitude globale de 71,9 % sur validation et 66,7 % sur test ; exactitude sur billets de 58,9 % et 58,6 % ; rejet correct des photos sans billet de 100 % et 84,6 %. Le seuil calibré sur validation est de 39 inliers. Le temps moyen est d’environ 1 056 ms par photo en validation et 1 213 ms en test. Ce réglage a été retenu après comparaison de ratios sur validation seulement ; ces essais ne constituent pas une recherche exhaustive du meilleur modèle. Les temps dépendent de la machine.
 
 ## Suivi du projet
 

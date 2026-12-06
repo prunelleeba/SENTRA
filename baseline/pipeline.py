@@ -118,6 +118,7 @@ def _best_candidate(query_keypoints: list[Any], query_descriptors: np.ndarray | 
     score_by_value: dict[str, int] = {}
     best_reference: FeatureImage | None = None
     best_inliers: list[Any] = []
+    best_matches: list[Any] = []
     best_score = -1
     for label in sorted(reference_index):
         score_by_value[label] = 0
@@ -129,9 +130,10 @@ def _best_candidate(query_keypoints: list[Any], query_descriptors: np.ndarray | 
                 best_score = score
                 best_reference = reference
                 best_inliers = inliers
+                best_matches = matches
     if best_score < 0:
         best_score = 0
-    return score_by_value, best_score, best_reference, best_inliers
+    return score_by_value, best_score, best_reference, best_inliers, best_matches
 
 
 def predict(image_path: str | Path, cfg: dict[str, Any],
@@ -150,7 +152,7 @@ def predict(image_path: str | Path, cfg: dict[str, Any],
     gray = prepare_image(image, cfg)
     keypoints, descriptors = extract_features(gray, cfg)
     keypoints = keypoints or []
-    scores, score, reference, inliers = _best_candidate(keypoints, descriptors, reference_index, cfg)
+    scores, score, reference, inliers, _ = _best_candidate(keypoints, descriptors, reference_index, cfg)
     best_label = min(scores, key=lambda label: (-scores[label], label))
     threshold = cfg.get("rejection_threshold")
     value = "billet non reconnu" if threshold is not None and score < int(threshold) else best_label
@@ -163,6 +165,68 @@ def predict(image_path: str | Path, cfg: dict[str, Any],
         "time_ms": elapsed_ms,
         "best_reference_path": reference.path if reference else None,
         "best_inlier_matches": inliers,
+    }
+
+
+def analyze_image(image_path: str | Path, cfg: dict[str, Any],
+                  reference_index: dict[str, list[FeatureImage]]) -> dict[str, Any]:
+    """Run the prediction and return the actual intermediate images for the web lab."""
+    started = perf_counter()
+    image_path = Path(image_path)
+    image = cv2.imread(str(image_path), cv2.IMREAD_COLOR)
+    if image is None:
+        raise ValueError("Impossible de lire l'image envoyée.")
+
+    original_height, original_width = image.shape[:2]
+    gray = prepare_image(image, cfg)
+    keypoints, descriptors = extract_features(gray, cfg)
+    keypoints = keypoints or []
+    scores, score, reference, inliers, good_matches = _best_candidate(
+        keypoints, descriptors, reference_index, cfg
+    )
+    candidate = min(scores, key=lambda label: (-scores[label], label)) if scores else None
+    threshold = cfg.get("rejection_threshold")
+    value = "billet non reconnu" if candidate is None or (
+        threshold is not None and score < int(threshold)
+    ) else candidate
+
+    keypoint_image = cv2.drawKeypoints(
+        gray, keypoints, None, color=(40, 210, 130),
+        flags=cv2.DRAW_MATCHES_FLAGS_DRAW_RICH_KEYPOINTS,
+    )
+    reference_gray = reference.gray if reference is not None else gray
+    reference_keypoints = reference.keypoints if reference is not None else []
+    match_preview = cv2.drawMatches(
+        gray, keypoints, reference_gray, reference_keypoints, good_matches[:100], None,
+        flags=cv2.DrawMatchesFlags_NOT_DRAW_SINGLE_POINTS,
+    )
+    inlier_preview = cv2.drawMatches(
+        gray, keypoints, reference_gray, reference_keypoints, inliers[:100], None,
+        flags=cv2.DrawMatchesFlags_NOT_DRAW_SINGLE_POINTS,
+    )
+
+    return {
+        "value": value,
+        "candidate_value": candidate,
+        "score": int(score),
+        "threshold": int(threshold) if threshold is not None else None,
+        "best_reference": reference.path.name if reference else "",
+        "scores_by_value": scores,
+        "time_ms": round((perf_counter() - started) * 1000.0, 2),
+        "original_size": {"width": original_width, "height": original_height},
+        "processed_size": {"width": int(gray.shape[1]), "height": int(gray.shape[0])},
+        "keypoint_count": len(keypoints),
+        "descriptor_count": int(descriptors.shape[0]) if descriptors is not None else 0,
+        "descriptor_width_bytes": int(descriptors.shape[1]) if descriptors is not None and descriptors.ndim == 2 else 0,
+        "good_match_count": len(good_matches),
+        "inlier_count": len(inliers),
+        "outlier_count": max(0, len(good_matches) - len(inliers)),
+        "preview_images": {
+            "grayscale": gray,
+            "keypoints": keypoint_image,
+            "matches": match_preview,
+            "inliers": inlier_preview,
+        },
     }
 
 

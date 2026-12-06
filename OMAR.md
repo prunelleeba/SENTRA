@@ -138,3 +138,13 @@ La phase 2 de création des dossiers membres et de comparaison des systèmes n�
 - `experiments_log.csv` continue d’accumuler les mesures et le champ `nom` inclut désormais l’identifiant d’exécution pour relier les lignes validation/test au bon dossier.
 - Le notebook modèle crée lui aussi un dossier distinct par exécution. `baseline/predict.py` charge le seuil du dossier d’exécution le plus récent.
 - Ces changements de sauvegarde ont été écrits sans lancer de script ; ils n’ont pas encore été vérifiés par une exécution du projet.
+
+## Baseline recalibrée et interface Flask — 6 décembre 2026
+
+- Vérification du dataset local : 194 références, 82 images de validation (56 billets, 26 sans billet) et 42 images de test (29 billets, 13 sans billet). `labels.csv` contient 318 chemins existants avec des étiquettes cohérentes. Les images sont toutes parcourues par l’évaluation de bout en bout.
+- Comparaison sur validation de deux ratios de Lowe, en conservant les autres paramètres : `0.70` donne un objectif de calibration de 0.7946 (seuil 39), contre 0.6518 pour `0.80` (seuil 223). Le ratio `0.70` est retenu dans `baseline/config.py`. Le jeu de test n’a servi qu’à l’évaluation finale de ce réglage.
+- Résultat final enregistré dans `baseline/results/baseline_orb_20261206_051913_033819/` : exactitude globale 71.95 % en validation et 66.67 % en test ; exactitude billets 58.93 % et 58.62 % ; rejet correct sans billet 100 % et 84.62 % ; faux rejet 33.93 % et 37.93 %. Le seuil calibré est de 39 inliers. Les temps moyens mesurés sont d’environ 1 056 ms et 1 213 ms par photo.
+- Ajout de `sentra_frontend/app.py` : Flask sert le prototype et expose `/api/health` et `/api/predict`. Les références ORB sont chargées une fois par processus ; les téléversements sont temporairement traités et le seuil est lu depuis le résultat le plus récent.
+- Ajout de `sentra_frontend/integration.js` pour relier le téléversement, le bouton de reconnaissance, les résultats et l’historique de session au backend. Les visuels de `sentra_frontend/billets/` restent des éléments de présentation, distincts du dataset.
+- Mise à jour de la page et du README avec les paramètres et métriques de cette exécution. Vérifications effectuées : routes web et visuels HTTP, absence de fichier, extension invalide, image illisible, prédiction réelle d’une image de validation, syntaxe JavaScript et compilation Python.
+- Limite méthodologique conservée : le partage a été fait par photo, et des vues recto/verso portant le même numéro apparaissent dans plusieurs ensembles. Les résultats ne sont donc pas une mesure indépendante par billet physique.
