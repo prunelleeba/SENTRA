@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-
+# cette fonction permet de calculer le seuil de inliers à partir des 82 images de validation, en maximisant la moyenne de l'exactitude sur billets et du rejet correct.
 def choose_threshold(raw_predictions: list[dict[str, Any]]) -> dict[str, Any]:
     """Maximise la moyenne exactitude-billets/rejet-correct sans relancer les prédictions."""
     bill_rows = [row for row in raw_predictions if row["true_label"] != "autres"]

@@ -40,6 +40,10 @@ def create_detector(cfg: dict[str, Any]):
     raise ValueError("Détecteur inconnu. Choisir parmi : orb, sift, akaze.")
 
 
+#1. convertit l’image couleur BGR en une image à un seul canal de gris ;
+#2. regarde sa largeur et sa hauteur ;
+#3. la réduit si son plus grand côté dépasse la taille maximale configurée.
+#Avec le réglage actuel de 1 000 pixels
 def prepare_image(image: np.ndarray, cfg: dict[str, Any]) -> np.ndarray:
     """Convertit en niveaux de gris et réduit l'image si son côté maximal dépasse le paramètre."""
     if image is None:
@@ -53,13 +57,18 @@ def prepare_image(image: np.ndarray, cfg: dict[str, Any]) -> np.ndarray:
         gray = cv2.resize(gray, new_size, interpolation=cv2.INTER_AREA)
     return gray
 
-
+#ORB (Oriented FAST and Rotated BRIEF.) détecte des points et calcule des descripteurs
+#il repère des points intéressants à plusieurs échelles avec FAST, puis décrit leur
+# voisinage avec une signature binaire BRIEF orientée
 def extract_features(gray: np.ndarray, cfg: dict[str, Any]):
     """Extrait les points clés et descripteurs de l'image en niveaux de gris."""
     detector = create_detector(cfg)
     return detector.detectAndCompute(gray, None)
 
-
+# lit chaque image de référence et lui applique déjà les étapes qui seront appliquées
+# à la photo importée : niveaux de gris, redimensionnement, puis extraction ORB. Elle
+# conserve ensuite, pour chaque référence, son chemin, sa valeur, ses points clés et
+# ses descripteurs La sortie est donc un index de références(FeatureImage) décrit par ORB
 def build_reference_index(cfg: dict[str, Any]) -> dict[str, list[FeatureImage]]:
     """Charge et décrit une seule fois toutes les images de `references/<valeur>/`."""
     references: dict[str, list[FeatureImage]] = {}
@@ -77,7 +86,13 @@ def build_reference_index(cfg: dict[str, Any]) -> dict[str, list[FeatureImage]]:
         raise RuntimeError("Aucune image de référence lisible n'a été trouvée.")
     return references
 
-
+#cherche les correspondances entre descripteurs de la photo et descripteurs de référence.
+#BFMatcher, qui compare les descripteurs ;
+#la distance de Hamming, adaptée aux descripteurs binaires ORB ;
+#knnMatch(., k=2), pour examiner les deux meilleures correspondances candidates pour chaque descripteur ;
+#le test du ratio de Lowe, avec le réglage courant 0,70.
+#Le test de Lowe garde la meilleure correspondance seulement si elle est suffisamment meilleure que la deuxième.
+# Par exemple, avec des distances de 20 puis 40, le test accepte la première si 20 < 0,70 × 40.
 def match_descriptors(query_descriptors: np.ndarray | None, reference_descriptors: np.ndarray | None,
                       ratio_test: float) -> list[Any]:
     """Apparie les deux voisins ORB et conserve ceux qui passent le test du ratio de Lowe."""
@@ -90,7 +105,9 @@ def match_descriptors(query_descriptors: np.ndarray | None, reference_descriptor
     # Le ratio écarte les points dont le meilleur appariement est presque aussi ambigu que le second.
     return [best for best, second in pairs if best.distance < ratio_test * second.distance]
 
-
+#RANSAC vérifie si les correspondances sont géométriquement cohérentes
+#RANSAC essaie des groupes de correspondances et cherche une transformation qui en explique un grand nombre.
+#Les paires qui s’accordent avec cette transformation sont des inliers ; les autres sont écartées
 def verify_geometry(query_keypoints: list[Any], reference_keypoints: list[Any],
                     good_matches: list[Any], cfg: dict[str, Any]):
     """Estime une homographie RANSAC pour écarter les appariements isolés incohérents.
@@ -111,10 +128,17 @@ def verify_geometry(query_keypoints: list[Any], reference_keypoints: list[Any],
     inlier_matches = [match for match, is_inlier in zip(good_matches, mask.ravel()) if is_inlier]
     return len(inlier_matches), inlier_matches
 
-
+#répète les étapes de correspondance et de vérification pour chaque image de référence.
+#c’est le nombre d’inliers de la meilleure référence individuelle.
 def _best_candidate(query_keypoints: list[Any], query_descriptors: np.ndarray | None,
                     reference_index: dict[str, list[FeatureImage]], cfg: dict[str, Any]):
-    """Compare la photo à toutes les références et garde le meilleur score d'inliers par valeur."""
+    """Compare la photo à toutes les références et garde le meilleur score d'inliers par valeur.
+       Sorties :
+        - la meilleure valeur candidate ;
+        - la meilleure image de référence ;
+        - le score maximal d’inliers ;
+        - les scores obtenus pour les autres dénominations.
+    """
     score_by_value: dict[str, int] = {}
     best_reference: FeatureImage | None = None
     best_inliers: list[Any] = []
@@ -135,6 +159,11 @@ def _best_candidate(query_keypoints: list[Any], query_descriptors: np.ndarray | 
         best_score = 0
     return score_by_value, best_score, best_reference, best_inliers, best_matches
 
+
+#La fonction [`predict` (line 139)](/home/prunelle/SENTRA/baseline/pipeline.py:139)
+# compare le score au seuil actif :
+#- score inférieur au seuil « billet non reconnu » ;
+#- score égal ou supérieur la valeur candidate est acceptée.
 
 def predict(image_path: str | Path, cfg: dict[str, Any],
             reference_index: dict[str, list[FeatureImage]]) -> dict[str, Any]:

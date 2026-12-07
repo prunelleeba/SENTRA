@@ -41,7 +41,12 @@ def make_config() -> dict:
         "class_labels": ["500", "1000", "2000", "5000", "10000"],
     }
 
-
+# orchestre l’évaluation complète :
+#1. prépare l’index des références ;
+#2. fait un passage d’échauffement qui n’est pas compté dans les temps ;
+#3. calcule les scores bruts sur validation ;
+#4. choisit le seuil ;
+#5. calcule les résultats sur validation et test avec ce seuil.
 def run_experiment(overrides: dict | None = None) -> dict:
     """Run a full validation/test benchmark, optionally using one session's parameters."""
     cfg = make_config()
