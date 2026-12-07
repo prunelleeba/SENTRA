@@ -211,6 +211,7 @@ def evaluate_dataset():
         return jsonify({"ok": False, "error": "Une erreur est survenue pendant l'évaluation complète."}), 500
     return jsonify({"ok": True, **result})
 
+#vérifie le fichier et ses paramètres, puis appelle analyze_image
 
 @app.post("/api/predict")
 def predict_image():
