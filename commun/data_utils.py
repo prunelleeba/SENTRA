@@ -50,7 +50,7 @@ def load_conditions(dataset_root: Path) -> dict[str, str]:
         }
 
 
-def list_images(dataset_root: Path, ensemble: str) -> list[ImageSample]:
+def list_images(dataset_root: Path, ensemble: str) -> list[ImageSample]: #pour chaque image dans le sous-dossier de l'ensemble spécifié, crée un ImageSample avec le chemin de l'image, l'étiquette dérivée du nom du sous-dossier et la condition associée (si disponible)
     """Liste les images d'un ensemble, en prenant le nom du sous-dossier comme étiquette."""
     split_path = dataset_root / ensemble
     if not split_path.is_dir():

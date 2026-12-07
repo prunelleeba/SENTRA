@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 
-def choose_threshold(raw_predictions: list[dict[str, Any]]) -> dict[str, Any]:
+def choose_threshold(raw_predictions: list[dict[str, Any]]) -> dict[str, Any]: #choisit le seuil de rejet optimal en maximisant la moyenne de l'exactitude sur les billets et du taux de rejet correct, en utilisant uniquement les prédictions brutes sur l'ensemble de validation
     """Maximise la moyenne exactitude-billets/rejet-correct sans relancer les prédictions."""
     bill_rows = [row for row in raw_predictions if row["true_label"] != "autres"]
     negative_rows = [row for row in raw_predictions if row["true_label"] == "autres"]

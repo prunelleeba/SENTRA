@@ -30,7 +30,9 @@ def _finish(fig, path: Path, experiment: str, seed: int, date_text: str) -> None
 def plot_confusion(rows: list[dict[str, Any]], labels: list[str], path: Path,
                    experiment: str, seed: int, date_text: str, ensemble: str) -> None:
     """Trace les effectifs et les pourcentages normalisés par ligne."""
-    axes_labels = labels + ["billet non reconnu"]
+    # Les vraies classes incluent `autres`, mais le système prédit seulement
+    # une valeur de billet ou le rejet : cette matrice doit donc avoir 6 x 6 cases.
+    axes_labels = [label for label in labels if label != "autres"] + ["billet non reconnu"]
     matrix = np.zeros((len(labels), len(axes_labels)), dtype=int)
     for row in rows:
         true_label = "autres" if row["true_label"] == "autres" else row["true_label"]

@@ -20,7 +20,7 @@ from commun.data_utils import list_images
 from commun.evaluate import collect_predictions, evaluate
 
 
-def make_config() -> dict:
+def make_config() -> dict: #assemble les parametres dans un dictionnaire à partir de baseline/config.py
     """Assemble les paramètres actifs à partir de baseline/config.py."""
     return {
         "project_root": str(PROJECT_ROOT),
@@ -44,18 +44,18 @@ def make_config() -> dict:
 
 def main() -> None:
     """Lance la baseline complète et sauvegarde ses résultats dans son dossier d'expérience."""
-    cfg = make_config()
-    cv2.setRNGSeed(int(cfg["random_seed"]))
+    cfg = make_config() #configuration de l'expérience
+    cv2.setRNGSeed(int(cfg["random_seed"])) #rendre le resultat reproductible en fixant la graine du générateur de nombres aléatoires de OpenCV
     run_id = datetime.now().astimezone().strftime("%Y%m%d_%H%M%S_%f")
     cfg["run_id"] = run_id
-    result_dir = Path(cfg["results_root"]) / f"{cfg['experiment_name']}_{run_id}"
+    result_dir = Path(cfg["results_root"]) / f"{cfg['experiment_name']}_{run_id}"#création du dossier de résultats pour cette exécution
     result_dir.mkdir(parents=True, exist_ok=True)
     print("Pré-calcul des points et descripteurs des références...")
-    reference_index = build_reference_index(cfg)
+    reference_index = build_reference_index(cfg) #calcul des points clés et descripteurs pour toutes les images de référence et les stocke dans un index pour une recherche rapide
     reference_count = sum(len(group) for group in reference_index.values())
     print(f"Index prêt : {reference_count} image(s) de référence.")
 
-    reference_samples = list_images(Path(cfg["dataset_root"]), "references")
+    reference_samples = list_images(Path(cfg["dataset_root"]), "references") #récupère les chemins des images de référence
     if reference_samples:
         print("Passage d'échauffement (temps non inclus dans les mesures)...")
         predict(reference_samples[0].path, cfg, reference_index)
@@ -63,7 +63,7 @@ def main() -> None:
     print("Calcul des scores bruts sur validation pour calibrer le seuil...")
     raw_validation = collect_predictions(predict, cfg, "validation", reference_index)
     calibration = choose_threshold(raw_validation)
-    threshold = calibration["threshold"]
+    threshold = calibration["threshold"] #choisit le seuil de rejet optimal en maximisant la moyenne de l'exactitude sur les billets et du taux de rejet correct, en utilisant uniquement les prédictions brutes sur l'ensemble de validation
     cfg["rejection_threshold"] = threshold
     with (result_dir / "seuil.json").open("w", encoding="utf-8") as stream:
         json.dump(calibration, stream, ensure_ascii=False, indent=2)
@@ -81,12 +81,12 @@ def main() -> None:
         predict, cfg, "validation", result_dir, reference_index, threshold,
         raw_predictions=raw_validation, raw_validation=raw_validation, calibration=calibration,
         draw_example=draw_inlier_example,
-    )
+    ) #evalue les performances sur l'ensemble de validation en utilisant le seuil calibré et en enregistrant les résultats dans le dossier de résultats
     test_result = evaluate(
         predict, cfg, "test", result_dir, reference_index, threshold,
         raw_validation=raw_validation, calibration=calibration, draw_example=draw_inlier_example,
-    )
-    all_metrics = {"validation": validation_result["metrics"], "test": test_result["metrics"]}
+    )#evalue les performances sur l'ensemble de test en utilisant le seuil calibré et en enregistrant les résultats dans le dossier de résultats
+    all_metrics = {"validation": validation_result["metrics"], "test": test_result["metrics"]} #calcule les métriques globales pour validation et test
     with (result_dir / "metrics.json").open("w", encoding="utf-8") as stream:
         json.dump(all_metrics, stream, ensure_ascii=False, indent=2)
 

@@ -138,3 +138,27 @@ La phase 2 de création des dossiers membres et de comparaison des systèmes n�
 - `experiments_log.csv` continue d’accumuler les mesures et le champ `nom` inclut désormais l’identifiant d’exécution pour relier les lignes validation/test au bon dossier.
 - Le notebook modèle crée lui aussi un dossier distinct par exécution. `baseline/predict.py` charge le seuil du dossier d’exécution le plus récent.
 - Ces changements de sauvegarde ont été écrits sans lancer de script ; ils n’ont pas encore été vérifiés par une exécution du projet.
+
+## Première interprétation des métriques et correction de figure — 7 décembre 2026
+
+Lecture des résultats enregistrés pour le dataset avec photos sans billet (82 images validation, 42 test ; seuil 100 inliers) :
+
+- Validation : 53/82 prédictions correctes (64,6 %), dont 28/56 billets reconnus correctement et 25/26 photos sans billet rejetées correctement. Parmi les billets, 24 ont été rejetés et 4 confondus avec une autre valeur.
+- Test : 22/42 prédictions correctes (52,4 %), dont 12/29 billets reconnus correctement et 10/13 photos sans billet rejetées correctement. Parmi les billets, 15 ont été rejetés et 2 confondus avec une autre valeur ; 3/13 photos sans billet ont reçu à tort une valeur de billet.
+- Le problème principal observé est donc le rejet à tort de billets (faux rejets), en plus de quelques fausses acceptations de photos sans billet. La segmentation de l’arrière-plan est proposée comme hypothèse d’expérience, mais n’a pas encore été testée.
+- Correction de `commun/plots.py` : la matrice de confusion ajoutait une colonne prédite `autres` alors que le prédicteur ne renvoie que les valeurs ou « billet non reconnu ». La matrice correcte est 6 × 6 (5 valeurs et la classe négative/rejet). Les métriques ne sont pas affectées par ce défaut de figure ; les PNG déjà produits restent à régénérer.
+- Omar doit relancer lui-même `python baseline/run.py` avant d’utiliser cette matrice dans le rapport. Le lancement créera un nouveau dossier horodaté et préservera les anciens résultats.
+
+## Rapport Word de baseline — 7 décembre 2026
+
+- La nouvelle exécution `baseline_orb_20261207_090603_766569` contient la matrice corrigée et les métriques du dataset avec images sans billet.
+- Création de `Rapport_SENTRA_Baseline.docx` à partir de cette exécution. Le document présente le dataset, la méthode ORB, le seuil, les métriques, l’analyse des erreurs et les limites sans inventer de résultats d’amélioration.
+- Des cadres indiquent les emplacements des figures et leurs chemins locaux pour insertion manuelle. Les champs établissement, noms des membres, enseignant et devise sont laissés à compléter.
+- Le DOCX et ses principales parties XML ont été vérifiés ; la baseline n’a pas été relancée lors de la création du rapport.
+
+## Rapport étoffé — 7 décembre 2026
+
+- Le rapport Word a été développé à environ dix pages pour donner plus de contexte sans ajouter de résultats non mesurés.
+- Ajouts : parcours détaillé des modules et fonctions, explication chiffrée du seuil, matrice de confusion test en effectifs, distinction entre faux rejet et fausse acceptation, protocole d’expériences, paramètres, glossaire et références ORB/RANSAC/OpenCV.
+- Les cadres d’insertion des figures et leurs chemins locaux ont été conservés.
+- Le DOCX a été vérifié comme archive XML valide. Aucun script du système de reconnaissance ni aucune nouvelle évaluation n’a été exécuté.
